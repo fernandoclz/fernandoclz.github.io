@@ -1,33 +1,530 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fernando Liu</title>
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fernando Liu — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #111;
+      --muted: #888;
+      --border: #e4e4e4;
+      --bg: #fafaf8;
+      --card: #fff;
+      --accent: #111;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: rgba(250,250,248,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    header {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 2.5rem 5rem;
+      max-width: 820px;
+    }
+    .hero-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s forwards;
+    }
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--muted);
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: #555;
+      max-width: 480px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.35s forwards;
+    }
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s forwards;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.65rem 1.4rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border: 1.5px solid var(--ink);
+    }
+    .btn-primary:hover { background: #333; border-color: #333; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: #bbb; }
+
+    /* ── SECTION WRAPPER ── */
+    section {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 5rem 2.5rem;
+    }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .about-text p {
+      font-weight: 300;
+      color: #555;
+      line-height: 1.75;
+      font-size: 0.975rem;
+    }
+    .skills-list {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .skill-tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: #555;
+      letter-spacing: 0.02em;
+    }
+    .about-stats {
+      display: flex; flex-direction: column; gap: 1.5rem;
+      padding-top: 0.5rem;
+    }
+    .stat { border-left: 2px solid var(--border); padding-left: 1.25rem; }
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .project-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .project-card:first-child { border-top: 1px solid var(--border); }
+    .project-card:hover .project-title { letter-spacing: -0.01em; }
+    .project-card:hover .arrow { transform: translate(3px, -3px); }
+    .project-meta {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .project-num {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .project-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.5rem;
+      background: #f0f0ee;
+      color: #777;
+      border-radius: 3px;
+    }
+    .project-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      transition: letter-spacing 0.3s;
+    }
+    .project-desc {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: #777;
+      line-height: 1.65;
+      max-width: 500px;
+    }
+    .arrow {
+      font-size: 1.25rem;
+      color: var(--muted);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+
+    /* ── CONTACT ── */
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .contact-inner h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .contact-inner p {
+      font-weight: 300;
+      color: #777;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: #bbb; background: #f7f7f5; }
+    .contact-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .contact-link span { flex: 1; }
+    .contact-link .ext { color: var(--muted); font-weight: 300; font-size: 0.8rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 820px; margin: 0 auto;
+      font-size: 0.8rem; color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1.25rem; }
+      header { padding: 7rem 1.25rem 4rem; }
+      section { padding: 4rem 1.25rem; }
+      .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .project-card { grid-template-columns: 1fr; gap: 0.5rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
 </head>
-
 <body>
-    <header>
-        <h1>Fernando Liu</h1>
-        <nav>
-            <ul>
-                <li><a href="#about">Sobre mí</a></li>
-                <li><a href="#projects">Proyectos</a></li>
-                <li><a href="#contact">Contacto</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <section id="about">
-        <h2>Sobre mí</h2>
-        <p>Hola, soy Fernando Liu, un desarrollador web apasionado por la tecnología y el diseño. Me encanta crear aplicaciones web que sean funcionales y atractivas.</p>
-    </section>
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">fernandoclz</a>
+    <ul class="nav-links">
+      <li><a href="#about">Sobre mí</a></li>
+      <li><a href="#projects">Proyectos</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+  </nav>
 
-    <section id="projects">
-        <h2>Proyectos</h2>
-        <ul>
-        </ul>
-    </section>
+  <!-- HERO -->
+  <header>
+    <p class="hero-label">Ingeniería &amp; Software</p>
+    <h1>Fernando Liu<br /><em>Chang Zhang</em></h1>
+    <p class="hero-desc">
+      Estudiante de Ingeniería Informática apasionado por construir cosas que funcionan —
+      desde redes sociales hasta hardware embebido y simulaciones físicas.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">Ver proyectos →</a>
+      <a href="https://github.com/fernandoclz" target="_blank" rel="noopener" class="btn btn-secondary">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.57.1.78-.25.78-.55v-2.06c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 2.89-.39c.98.01 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.79.55C20.21 21.4 23.5 17.09 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label reveal">01 — Sobre mí</p>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <h2>Construyo software desde<br /><em>los cimientos.</em></h2>
+        <p style="margin-top:1rem;">
+          Estudiante de cuarto año de Ingeniería Informática con experiencia en desarrollo
+          web full-stack, sistemas distribuidos, programación en C y proyectos de hardware embebido.
+          Me muevo cómodo entre el frontend y el sistema operativo.
+        </p>
+        <div class="skills-list">
+          <span class="skill-tag">C / C</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">HTML / CSS</span>
+          <span class="skill-tag">SQL / SQLite</span>
+          <span class="skill-tag">MPI</span>
+          <span class="skill-tag">Raspberry Pi</span>
+          <span class="skill-tag">Git</span>
+        </div>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Proyectos en GitHub</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Años de carrera universitaria</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Ganas de seguir construyendo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label reveal">02 — Proyectos</p>
+    <div class="projects-grid">
+
+      <a class="project-card reveal" href="https://github.com/fernandoclz/MorseBerry" target="_blank" rel="noopener">
+        <div>
+          <div class="project-meta">
+            <span class="project-num">01</span>
+            <div class="project-tags">
+              <span class="tag">C</span>
+              <span class="tag">Raspberry Pi</span>
+              <span class="tag">Hardware</span>
+              <span class="tag">TFG</span>
+            </div>
+          </div>
+          <div class="project-title">MorseBerry</div>
+          <div class="project-desc">
+            Trabajo de Fin de Grado. Dispositivo físico sobre Raspberry Pi que traduce
+            pulsaciones de botón a código Morse, mostrando el resultado en una pantalla OLED.
+            Programado en C puro con control de GPIO e I²C.
+          </div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+      <a class="project-card reveal" href="https://github.com/ntrefftz/CookingLab" target="_blank" rel="noopener">
+        <div>
+          <div class="project-meta">
+            <span class="project-num">02</span>
+            <div class="project-tags">
+              <span class="tag">Node.js</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Full-stack</span>
+            </div>
+          </div>
+          <div class="project-title">CookingLab</div>
+          <div class="project-desc">
+            Red social de recetas con tienda integrada. Los usuarios pueden publicar,
+            descubrir y valorar recetas, gestionar un carrito de compra y administrar
+            su perfil con roles diferenciados.
+          </div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+      <a class="project-card reveal" href="https://github.com/fernandoclz/MyLittlePlanet" target="_blank" rel="noopener">
+        <div>
+          <div class="project-meta">
+            <span class="project-num">03</span>
+            <div class="project-tags">
+              <span class="tag">Java</span>
+              <span class="tag">Swing</span>
+              <span class="tag">Simulación</span>
+              <span class="tag">Física</span>
+            </div>
+          </div>
+          <div class="project-title">MyLittlePlanet</div>
+          <div class="project-desc">
+            Simulador físico de sistemas planetarios en Java. Aplica la ley de gravitación
+            universal e integración numérica (Euler / Verlet) para visualizar trayectorias
+            en tiempo real con Java Swing.
+          </div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+      <a class="project-card reveal" href="https://github.com/fernandoclz/PSD" target="_blank" rel="noopener">
+        <div>
+          <div class="project-meta">
+            <span class="project-num">04</span>
+            <div class="project-tags">
+              <span class="tag">C</span>
+              <span class="tag">Sockets</span>
+              <span class="tag">SOAP</span>
+              <span class="tag">MPI</span>
+            </div>
+          </div>
+          <div class="project-title">Blackjack Distribuido</div>
+          <div class="project-desc">
+            Tres implementaciones del mismo juego usando distintas tecnologías: sockets TCP,
+            servicios web SOAP y procesamiento paralelo de imágenes con MPI.
+            Asignatura de Sistemas Distribuidos.
+          </div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label reveal">03 — Contacto</p>
+    <div class="contact-inner">
+      <div class="reveal">
+        <h2>Hablemos.</h2>
+        <p style="margin-top:0.75rem;">
+          ¿Tienes una propuesta, una duda o simplemente quieres conectar?
+          Encuéntrame en cualquiera de estos sitios.
+        </p>
+      </div>
+      <div class="contact-links reveal">
+        <a class="contact-link" href="https://github.com/fernandoclz" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.57.1.78-.25.78-.55v-2.06c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 2.89-.39c.98.01 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.79.55C20.21 21.4 23.5 17.09 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>github.com/fernandoclz</span>
+          <span class="ext">GitHub</span>
+        </a>
+        <a class="contact-link" href="mailto:fernandoliuzhang@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>tu@email.com</span>
+          <span class="ext">Email</span>
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/fernando-liu-zhang" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          <span>LinkedIn</span>
+          <span class="ext">Perfil profesional</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Fernando Liu Chang Zhang</span>
+    <a href="https://github.com/fernandoclz" style="color:var(--muted);text-decoration:none;">fernandoclz.github.io</a>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
