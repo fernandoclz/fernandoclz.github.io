@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fernando Liu — Portfolio</title>
+  <title>Fernando Liu Zhang — Cloud &amp; DevOps</title>
+  <meta name="description" content="Fernando Liu Zhang, ingeniero Cloud &amp; DevOps junior en Madrid: AWS, Kubernetes/OpenShift, Linux, Ansible y GitOps." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -252,6 +253,44 @@
       flex-shrink: 0;
     }
 
+    div.project-card { cursor: default; }
+
+    /* ── EXPERIENCE ── */
+    .timeline { display: flex; flex-direction: column; }
+    .job {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .job:first-child { border-top: 1px solid var(--border); }
+    .job-date {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      padding-top: 0.35rem;
+    }
+    .job-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .job-org { font-size: 0.875rem; color: var(--muted); margin: 0.25rem 0 0.75rem; }
+    .job ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .job li {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: #666;
+      line-height: 1.65;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .job li::before { content: "—"; position: absolute; left: 0; color: #bbb; }
+    .job .project-tags { margin-top: 1rem; }
+
     /* ── CONTACT ── */
     .contact-inner {
       display: grid;
@@ -317,6 +356,7 @@
       section { padding: 4rem 1.25rem; }
       .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
       .project-card { grid-template-columns: 1fr; gap: 0.5rem; }
+      .job { grid-template-columns: 1fr; gap: 0.5rem; }
       footer { flex-direction: column; gap: 0.5rem; text-align: center; }
     }
   </style>
@@ -328,6 +368,7 @@
     <a class="nav-logo" href="#">fernandoclz</a>
     <ul class="nav-links">
       <li><a href="#about">Sobre mí</a></li>
+      <li><a href="#experience">Experiencia</a></li>
       <li><a href="#projects">Proyectos</a></li>
       <li><a href="#contact">Contacto</a></li>
     </ul>
@@ -335,14 +376,17 @@
 
   <!-- HERO -->
   <header>
-    <p class="hero-label">Ingeniería &amp; Software</p>
+    <p class="hero-label">Cloud &amp; DevOps · Madrid</p>
     <h1>Fernando<br /><em>Liu Zhang</em></h1>
     <p class="hero-desc">
-      Estudiante de Ingeniería Informática apasionado por construir cosas que funcionan —
-      desde redes sociales hasta hardware embebido y simulaciones físicas.
+      Ingeniero de Computadores orientado a Cloud y DevOps. Empecé en la parte más baja
+      del stack —C, Linux, tiempo real— y ahora trabajo con AWS, Kubernetes/OpenShift,
+      Ansible y GitOps.
     </p>
     <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">Ver proyectos →</a>
+      <a href="#experience" class="btn btn-primary">Ver experiencia →</a>
+      <a href="cv/FernandoLiu_CV_ES.pdf" target="_blank" rel="noopener" class="btn btn-secondary">CV (ES)</a>
+      <a href="cv/FernandoLiu_CV_EN.pdf" target="_blank" rel="noopener" class="btn btn-secondary">CV (EN)</a>
       <a href="https://github.com/fernandoclz" target="_blank" rel="noopener" class="btn btn-secondary">
         <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.57.1.78-.25.78-.55v-2.06c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 2.89-.39c.98.01 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.79.55C20.21 21.4 23.5 17.09 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
         GitHub
@@ -355,44 +399,113 @@
     <p class="section-label reveal">01 — Sobre mí</p>
     <div class="about-grid">
       <div class="about-text reveal">
-        <h2>Construyo software desde<br /><em>los cimientos.</em></h2>
+        <h2>Infraestructura, desde<br /><em>los cimientos.</em></h2>
         <p style="margin-top:1rem;">
-          Estudiante de cuarto año de Ingeniería Informática con experiencia en desarrollo
-          web full-stack, sistemas distribuidos, programación en C y proyectos de hardware embebido.
-          Me muevo cómodo entre el frontend y el sistema operativo.
+          Ingeniero de Computadores (UCM, 2026). En MAPFRE diseñé un modelo FinOps sobre
+          OpenShift con Prometheus y kube-state-metrics, y automaticé informes sobre AWS con
+          Ansible y GitOps. Ahora aprendo infraestructura como código con Terraform.
+        </p>
+        <p style="margin-top:1rem;">
+          Mi diferencial es el fondo técnico: he depurado a nivel de registros, memoria y
+          protocolos de red, y eso se nota al hacer troubleshooting. Busco un primer rol de
+          Cloud / DevOps / Platform Engineering en Madrid (híbrido o remoto).
         </p>
         <div class="skills-list">
-          <span class="skill-tag">C / C</span>
-          <span class="skill-tag">Java</span>
-          <span class="skill-tag">Node.js</span>
-          <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">HTML / CSS</span>
-          <span class="skill-tag">SQL / SQLite</span>
-          <span class="skill-tag">MPI</span>
-          <span class="skill-tag">Raspberry Pi</span>
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">OpenShift</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Ansible</span>
+          <span class="skill-tag">GitOps</span>
+          <span class="skill-tag">Prometheus</span>
+          <span class="skill-tag">Linux / Bash</span>
+          <span class="skill-tag">TCP/IP</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C / C++</span>
           <span class="skill-tag">Git</span>
+          <span class="skill-tag">Terraform (aprendiendo)</span>
         </div>
       </div>
       <div class="about-stats reveal">
         <div class="stat">
-          <div class="stat-num">4</div>
-          <div class="stat-label">Proyectos en GitHub</div>
+          <div class="stat-num">10/10</div>
+          <div class="stat-label">Trabajo de Fin de Grado (MorseBerry)</div>
         </div>
         <div class="stat">
-          <div class="stat-num">4+</div>
-          <div class="stat-label">Años de carrera universitaria</div>
+          <div class="stat-num">1º</div>
+          <div class="stat-label">Concurso de robots sigue-líneas (UCM)</div>
         </div>
         <div class="stat">
-          <div class="stat-num">∞</div>
-          <div class="stat-label">Ganas de seguir construyendo</div>
+          <div class="stat-num">3</div>
+          <div class="stat-label">Idiomas: español, chino (nativos) e inglés</div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label reveal">02 — Experiencia</p>
+    <div class="timeline">
+
+      <div class="job reveal">
+        <div class="job-date">Oct 2026 — Actualidad</div>
+        <div>
+          <div class="job-title">Field Application Engineer</div>
+          <div class="job-org">Multiway Robotics · Duisburgo (Alemania)</div>
+          <ul>
+            <li>Puesta en marcha de sistemas AGV/AMR: calibración, mapeo SLAM, navegación, despliegue de red y depuración.</li>
+            <li>Integración, pruebas funcionales y soporte técnico; formación al cliente y coordinación con equipos internacionales en chino, español e inglés.</li>
+            <li>Diagnóstico sobre Linux: red (TCP/IP, sockets), logs y resolución de incidencias en instalaciones reales.</li>
+          </ul>
+          <div class="project-tags">
+            <span class="tag">Linux</span>
+            <span class="tag">Redes</span>
+            <span class="tag">SLAM</span>
+            <span class="tag">Soporte</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-date">Abr — Ago 2026</div>
+        <div>
+          <div class="job-title">Becario en Infraestructura — Middleware (FinOps)</div>
+          <div class="job-org">MAPFRE · Madrid</div>
+          <ul>
+            <li>Modelo FinOps para OpenShift: utilización, desperdicio y overcommit por namespace con Prometheus y kube-state-metrics.</li>
+            <li>Automaticé informes (JSON/CSV) con Ansible y GitOps mediante pull requests revisados, sobre AWS y un clúster Kubernetes real.</li>
+            <li>Docker, kubectl y manifiestos YAML: configuración de workloads, orquestación de contenedores y troubleshooting.</li>
+          </ul>
+          <div class="project-tags">
+            <span class="tag">OpenShift</span>
+            <span class="tag">Prometheus</span>
+            <span class="tag">Ansible</span>
+            <span class="tag">GitOps</span>
+            <span class="tag">AWS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-date">2020 — Sep 2026</div>
+        <div>
+          <div class="job-title">Grado en Ingeniería de Computadores</div>
+          <div class="job-org">Universidad Complutense de Madrid</div>
+          <ul>
+            <li>Especialidad en Computación de Sistemas y Arquitectura de Computadores.</li>
+            <li>Optativa de GPUs y Aceleradores (CUDA, SYCL).</li>
+            <li>En curso: HashiCorp Certified: Terraform Associate. Siguiente paso: AWS Solutions Architect.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <!-- PROJECTS -->
   <section id="projects">
-    <p class="section-label reveal">02 — Proyectos</p>
+    <p class="section-label reveal">03 — Proyectos</p>
     <div class="projects-grid">
 
       <a class="project-card reveal" href="https://github.com/fernandoclz/MorseBerry" target="_blank" rel="noopener">
@@ -406,20 +519,39 @@
               <span class="tag">TFG</span>
             </div>
           </div>
-          <div class="project-title">MorseBerry</div>
+          <div class="project-title">MorseBerry — TFG 10/10</div>
           <div class="project-desc">
-            Trabajo de Fin de Grado. Dispositivo físico sobre Raspberry Pi que traduce
-            pulsaciones de botón a código Morse, mostrando el resultado en una pantalla OLED.
-            Programado en C puro con control de GPIO e I²C.
+            Entrenador y decodificador Morse portátil sobre Raspberry Pi Zero 2W, hecho en equipo
+            y calificado con 10/10. C concurrente, GPIO por interrupciones, pantalla OLED y
+            audio en tiempo real con ALSA.
           </div>
         </div>
         <span class="arrow">↗</span>
       </a>
 
-      <a class="project-card reveal" href="https://github.com/ntrefftz/CookingLab" target="_blank" rel="noopener">
+      <div class="project-card reveal">
         <div>
           <div class="project-meta">
             <span class="project-num">02</span>
+            <div class="project-tags">
+              <span class="tag">C/C++</span>
+              <span class="tag">Raspberry Pi</span>
+              <span class="tag">Sensores</span>
+              <span class="tag">Tiempo real</span>
+            </div>
+          </div>
+          <div class="project-title">Robot sigue-líneas — 1er puesto</div>
+          <div class="project-desc">
+            Ganador del concurso de la UCM. Control en tiempo real en C/C++ sobre Raspberry Pi,
+            con algoritmos de decisión y filtrado de sensores optimizados para reaccionar ante obstáculos.
+          </div>
+        </div>
+      </div>
+
+      <a class="project-card reveal" href="https://github.com/ntrefftz/CookingLab" target="_blank" rel="noopener">
+        <div>
+          <div class="project-meta">
+            <span class="project-num">03</span>
             <div class="project-tags">
               <span class="tag">Node.js</span>
               <span class="tag">JavaScript</span>
@@ -440,7 +572,7 @@
       <a class="project-card reveal" href="https://github.com/fernandoclz/MyLittlePlanet" target="_blank" rel="noopener">
         <div>
           <div class="project-meta">
-            <span class="project-num">03</span>
+            <span class="project-num">04</span>
             <div class="project-tags">
               <span class="tag">Java</span>
               <span class="tag">Swing</span>
@@ -461,7 +593,7 @@
       <a class="project-card reveal" href="https://github.com/fernandoclz/PSD" target="_blank" rel="noopener">
         <div>
           <div class="project-meta">
-            <span class="project-num">04</span>
+            <span class="project-num">05</span>
             <div class="project-tags">
               <span class="tag">C</span>
               <span class="tag">Sockets</span>
@@ -484,13 +616,13 @@
 
   <!-- CONTACT -->
   <section id="contact">
-    <p class="section-label reveal">03 — Contacto</p>
+    <p class="section-label reveal">04 — Contacto</p>
     <div class="contact-inner">
       <div class="reveal">
         <h2>Hablemos.</h2>
         <p style="margin-top:0.75rem;">
-          ¿Tienes una propuesta, una duda o simplemente quieres conectar?
-          Encuéntrame en cualquiera de estos sitios.
+          Busco un primer rol de Cloud / DevOps / Platform Engineering.
+          Si tu equipo necesita a alguien con base técnica sólida, escríbeme.
         </p>
       </div>
       <div class="contact-links reveal">
@@ -506,7 +638,7 @@
         </a>
         <a class="contact-link" href="https://linkedin.com/in/fernando-liu-zhang" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-          <span>fernandoliuzhang</span>
+          <span>in/fernando-liu-zhang</span>
           <span class="ext">LinkedIn</span>
         </a>
       </div>
@@ -514,8 +646,8 @@
   </section>
 
   <footer>
-    <span>© 2026 Fernando Liu Chang Zhang</span>
-    <a href="https://github.com/fernandoclz" style="color:var(--muted);text-decoration:none;">fernandoclz.github.io</a>
+    <span>© 2026 Fernando Liu Zhang</span>
+    <a href="https://fernandoclz.github.io" style="color:var(--muted);text-decoration:none;">fernandoclz.github.io</a>
   </footer>
 
   <script>
